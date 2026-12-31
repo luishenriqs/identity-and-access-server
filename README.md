@@ -19,7 +19,11 @@ Early implementation. The initial engineering foundation, static quality checks,
 - [Implementation status](docs/implementation/STATUS.md)
 - [Engineering workflow](AGENTS.md)
 
-Historical development records retain technical findings and references; personal names and local account identifiers were anonymized for publication.
+## Publication and provenance
+
+The public Git history starts with a snapshot of the IAS implementation and documentation. Earlier commit IDs and pull request numbers in the implementation records refer to the private development archive. The original pull requests, reviews, and commit objects are held there. Historical URLs inside archived evidence may no longer resolve to their original targets. The [implementation records](docs/implementation/STATUS.md) and [evidence files](evidence/) document the work that preceded publication.
+
+Personal names and local account identifiers were anonymized for publication. The historical checksum in [the F01-001 evidence manifest](evidence/F01/IAS-BL-F01-001/f728b65e6021f442cb1f2e129d28e94f57ad7901/SHA256SUMS) for `validation/whitespace-delta-completo.log` identifies the original artifact. The published copy contains anonymized paths, so this checksum differs.
 
 ## License
 
