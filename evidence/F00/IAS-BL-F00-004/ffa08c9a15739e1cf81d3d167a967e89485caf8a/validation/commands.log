@@ -1,0 +1,28 @@
+command=go version exit=0 elapsed_seconds=0
+command=docker version --format {{.Client.Version}} {{.Server.Version}} exit=0 elapsed_seconds=0
+command=docker image inspect --format {{.Id}} {{json .RepoDigests}} postgres:16-alpine exit=0 elapsed_seconds=0
+command=go list -m github.com/testcontainers/testcontainers-go github.com/testcontainers/testcontainers-go/modules/postgres github.com/jackc/pgx/v5 exit=0 elapsed_seconds=0
+execution=sh scripts/evidence.sh unit /tmp/ias-f00-004-validation.0OAXSu2Wl1/unit
+command=mode_run unit exit=0 elapsed_seconds=2
+execution=cd /tmp/ias-f00-004-validation.0OAXSu2Wl1/unit followed by sha256sum --strict --check SHA256SUMS
+command=verify unit exit=0 elapsed_seconds=0
+execution=sh scripts/evidence.sh integration /tmp/ias-f00-004-validation.0OAXSu2Wl1/integration
+command=mode_run integration exit=0 elapsed_seconds=11
+execution=cd /tmp/ias-f00-004-validation.0OAXSu2Wl1/integration followed by sha256sum --strict --check SHA256SUMS
+command=verify integration exit=0 elapsed_seconds=0
+execution=sh scripts/evidence.sh all /tmp/ias-f00-004-validation.0OAXSu2Wl1/all
+command=mode_run all exit=0 elapsed_seconds=24
+execution=cd /tmp/ias-f00-004-validation.0OAXSu2Wl1/all followed by sha256sum --strict --check SHA256SUMS
+command=verify all exit=0 elapsed_seconds=0
+execution=cd /tmp/ias-f00-004-validation.0OAXSu2Wl1/legacy/repo followed by sh scripts/test.sh unit
+command=legacy unit exit=0 elapsed_seconds=5
+execution=sh scripts/test.sh unit
+command=current unit exit=0 elapsed_seconds=2
+execution=IAS_TEST_COVERPROFILE=/tmp/ias-f00-004-validation.0OAXSu2Wl1/exports/unit.out sh scripts/test.sh unit
+command=exported unit exit=0 elapsed_seconds=2
+execution=cd /tmp/ias-f00-004-validation.0OAXSu2Wl1/legacy/repo followed by sh scripts/test.sh integration
+command=legacy integration exit=0 elapsed_seconds=13
+execution=sh scripts/test.sh integration
+command=current integration exit=0 elapsed_seconds=11
+execution=IAS_TEST_COVERPROFILE=/tmp/ias-f00-004-validation.0OAXSu2Wl1/exports/integration.out sh scripts/test.sh integration
+command=exported integration exit=0 elapsed_seconds=12

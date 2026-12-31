@@ -1,0 +1,12 @@
+=== RUN   TestLiveHarnessRegression
+suite=unit harness=legacy lifecycle_events=22 packages=2 stderr_bytes=0 race=false
+suite=unit harness=current lifecycle_events=22 packages=2 stderr_bytes=0 race=false
+suite=unit harness=export lifecycle_events=22 packages=2 stderr_bytes=0 race=false
+suite=unit direct_export_matches_standalone=true sha256=9b8d93a211724db6afbf2a8daefc4caeeab773f0f03934b311d99f4f7eea4c8d
+suite=integration harness=legacy lifecycle_events=56 packages=3 stderr_bytes=0 race=false
+suite=integration harness=current lifecycle_events=56 packages=3 stderr_bytes=0 race=false
+suite=integration harness=export lifecycle_events=56 packages=3 stderr_bytes=0 race=false
+suite=integration direct_export_matches_standalone=true sha256=c2ff30159112b15bd613fbee13fdd70922603a55cea21010d1bda0de7d5525dc
+--- PASS: TestLiveHarnessRegression (0.08s)
+PASS
+ok  	_/tmp/ias-f00-004-audit.a3zctaDX	0.084s

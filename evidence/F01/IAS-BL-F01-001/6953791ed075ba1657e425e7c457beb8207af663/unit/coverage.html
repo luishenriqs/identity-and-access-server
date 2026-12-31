@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>ias: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/luishenriqs/identity-and-access-server/cmd/ias/main.go (0.0%)</option>
+				
+				<option value="file1">github.com/luishenriqs/identity-and-access-server/internal/clock/clock.go (100.0%)</option>
+				
+				<option value="file2">github.com/luishenriqs/identity-and-access-server/internal/config/json.go (97.0%)</option>
+				
+				<option value="file3">github.com/luishenriqs/identity-and-access-server/internal/config/load.go (100.0%)</option>
+				
+				<option value="file4">github.com/luishenriqs/identity-and-access-server/internal/config/schema.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">no coverage</span>
+				<span class="cov1">low coverage</span>
+				<span class="cov2">*</span>
+				<span class="cov3">*</span>
+				<span class="cov4">*</span>
+				<span class="cov5">*</span>
+				<span class="cov6">*</span>
+				<span class="cov7">*</span>
+				<span class="cov8">*</span>
+				<span class="cov9">*</span>
+				<span class="cov10">high coverage</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+func main() {<span class="cov0" title="0"></span>}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package clock
+
+import (
+        "sync"
+        "time"
+)
+
+// Clock provides the current application time.
+type Clock interface {
+        Now() time.Time
+}
+
+// RealClock reads the system clock in UTC.
+type RealClock struct{}
+
+func (RealClock) Now() time.Time {
+        <span class="cov1" title="1">return time.Now().UTC()
+</span>}
+
+// FakeClock provides an independently controlled, concurrency-safe clock.
+type FakeClock struct {
+        mu  sync.RWMutex
+        now time.Time
+}
+
+func NewFakeClock(initial time.Time) *FakeClock {
+        <span class="cov4" title="4">return &amp;FakeClock{now: initial.UTC()}
+</span>}
+
+func (c *FakeClock) Now() time.Time {
+        <span class="cov10" title="39">c.mu.RLock()
+        defer c.mu.RUnlock()
+        return c.now
+</span>}
+
+func (c *FakeClock) Advance(delta time.Duration) {
+        <span class="cov9" title="35">c.mu.Lock()
+        defer c.mu.Unlock()
+        c.now = c.now.Add(delta)
+</span>}
+
+func (c *FakeClock) Set(instant time.Time) {
+        <span class="cov3" title="3">c.mu.Lock()
+        defer c.mu.Unlock()
+        c.now = instant.UTC()
+</span>}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package config
+
+import (
+        "bytes"
+        "encoding/json"
+        "errors"
+        "fmt"
+        "io"
+        "strconv"
+        "strings"
+        "unicode/utf8"
+)
+
+func readFile(data []byte, properties []property) error {
+        <span class="cov5" title="100">decoder, err := strictDecoder(data)
+        if err != nil </span>{
+                <span class="cov2" title="6">return err
+</span>        }
+
+        <span class="cov5" title="94">leaves := make(map[string]property, len(properties))
+        objects := make(map[string]bool)
+        for _, p := range properties </span>{
+                <span class="cov9" title="2914">leaves[p.path] = p
+                parent := p.path
+                for </span>{
+                        <span class="cov9" title="6110">index := strings.LastIndexByte(parent, '.')
+                        if index &lt; 0 </span>{
+                                <span class="cov9" title="2914">break</span>
+                        }
+                        <span class="cov9" title="3196">parent = parent[:index]
+                        objects[parent] = true</span>
+                }
+        }
+        <span class="cov5" title="94">if err := readObject(decoder, "", leaves, objects); err != nil </span>{
+                <span class="cov4" title="40">return err
+</span>        }
+        <span class="cov5" title="54">return requireEnd(decoder)</span>
+}
+
+func readObject(decoder *json.Decoder, prefix string, leaves map[string]property, objects map[string]bool) error {
+        <span class="cov6" title="202">if token, err := decoder.Token(); err != nil || token != json.Delim('{') </span>{
+                <span class="cov2" title="5">return errors.New("expected a JSON object")
+</span>        }
+        <span class="cov6" title="197">seen := make(map[string]bool)
+        for decoder.More() </span>{
+                <span class="cov6" title="276">token, err := decoder.Token()
+                key, ok := token.(string)
+                if err != nil || !ok </span>{
+                        <span class="cov2" title="4">return errors.New("invalid JSON property name")
+</span>                }
+                <span class="cov6" title="272">if seen[key] </span>{
+                        <span class="cov2" title="4">return errors.New("duplicate JSON property")
+</span>                }
+                <span class="cov6" title="268">seen[key] = true
+                if strings.ContainsRune(key, '.') </span>{
+                        <span class="cov1" title="2">return errors.New("unknown JSON property")
+</span>                }
+                <span class="cov6" title="266">path := prefix + key
+                if p, ok := leaves[path]; ok </span>{
+                        <span class="cov6" title="153">if err := p.read(decoder, File); err != nil </span>{
+                                <span class="cov4" title="20">return fmt.Errorf("invalid configuration property %s: %w", p.path, err)
+</span>                        }
+                } else <span class="cov5" title="113">if objects[path] </span>{
+                        <span class="cov5" title="108">if err := readObject(decoder, path+".", leaves, objects); err != nil </span>{
+                                <span class="cov4" title="29">return err
+</span>                        }
+                } else {
+                        <span class="cov2" title="5">return errors.New("unknown JSON property")
+</span>                }
+        }
+        <span class="cov6" title="133">if token, err := decoder.Token(); err != nil || token != json.Delim('}') </span>{
+                <span class="cov0" title="0">return errors.New("invalid end of JSON object")
+</span>        }
+        <span class="cov6" title="133">return nil</span>
+}
+
+func readValue(decoder *json.Decoder, destination any) error {
+        <span class="cov6" title="197">token, err := decoder.Token()
+        if err != nil </span>{
+                <span class="cov2" title="4">return errors.New("invalid JSON value")
+</span>        }
+        <span class="cov6" title="193">switch value := destination.(type) </span>{
+        case *string:
+                <span class="cov6" title="134">if text, ok := token.(string); ok </span>{
+                        <span class="cov5" title="129">*value = text
+                        return nil
+</span>                }
+                <span class="cov2" title="5">return errors.New("expected a JSON string")</span>
+        case *int64:
+                <span class="cov4" title="43">number, ok := token.(json.Number)
+                if ok </span>{
+                        // The decoder checks JSON number syntax. ParseInt also excludes
+                        // fractions, exponents and values outside the int64 range.
+                        <span class="cov4" title="37">if integer, err := strconv.ParseInt(number.String(), 10, 64); err == nil </span>{
+                                <span class="cov4" title="27">*value = integer
+                                return nil
+</span>                        }
+                }
+                <span class="cov3" title="16">return errors.New("expected a decimal integer representable as int64")</span>
+        case *[]string:
+                <span class="cov3" title="16">if token != json.Delim('[') </span>{
+                        <span class="cov1" title="2">return errors.New("expected a JSON array of strings")
+</span>                }
+                <span class="cov3" title="14">items := []string{}
+                for decoder.More() </span>{
+                        <span class="cov3" title="13">token, err := decoder.Token()
+                        item, ok := token.(string)
+                        if err != nil || !ok </span>{
+                                <span class="cov2" title="4">return errors.New("expected a JSON string array element")
+</span>                        }
+                        <span class="cov3" title="9">items = append(items, item)</span>
+                }
+                <span class="cov3" title="10">if token, err := decoder.Token(); err != nil || token != json.Delim(']') </span>{
+                        <span class="cov0" title="0">return errors.New("invalid end of JSON array")
+</span>                }
+                <span class="cov3" title="10">*value = items
+                return nil</span>
+        default:
+                <span class="cov0" title="0">return errors.New("unsupported configuration property type")</span>
+        }
+}
+
+func requireEnd(decoder *json.Decoder) error {
+        <span class="cov5" title="87">if _, err := decoder.Token(); err != io.EOF </span>{
+                <span class="cov2" title="3">return errors.New("invalid or excess content after JSON value")
+</span>        }
+        <span class="cov5" title="84">return nil</span>
+}
+
+func strictDecoder(data []byte) (*json.Decoder, error) {
+        <span class="cov6" title="145">if !utf8.Valid(data) </span>{
+                <span class="cov1" title="2">return nil, errors.New("configuration JSON is not valid UTF-8")
+</span>        }
+        <span class="cov6" title="143">if !validUnicodeEscapes(data) </span>{
+                <span class="cov2" title="5">return nil, errors.New("invalid JSON Unicode escape")
+</span>        }
+        <span class="cov6" title="138">decoder := json.NewDecoder(bytes.NewReader(data))
+        decoder.UseNumber()
+        return decoder, nil</span>
+}
+
+// encoding/json replaces unpaired UTF-16 surrogates with U+FFFD. Check
+// those escapes separately so accepted strings retain their supplied value.
+func validUnicodeEscapes(data []byte) bool {
+        <span class="cov6" title="143">for i := 0; i &lt; len(data); i++ </span>{
+                <span class="cov10" title="6350">if data[i] != '\\' </span>{
+                        <span class="cov9" title="6342">continue</span>
+                }
+                <span class="cov3" title="8">i++
+                if i == len(data) </span>{
+                        <span class="cov1" title="1">return false
+</span>                }
+                <span class="cov3" title="7">if data[i] != 'u' </span>{
+                        <span class="cov1" title="1">continue</span>
+                }
+                <span class="cov2" title="6">if i+5 &gt; len(data) </span>{
+                        <span class="cov1" title="1">return false
+</span>                }
+                <span class="cov2" title="5">code, err := strconv.ParseUint(string(data[i+1:i+5]), 16, 16)
+                if err != nil || code &gt;= 0xdc00 &amp;&amp; code &lt;= 0xdfff </span>{
+                        <span class="cov1" title="1">return false
+</span>                }
+                <span class="cov2" title="4">i += 4
+                if code &gt;= 0xd800 &amp;&amp; code &lt;= 0xdbff </span>{
+                        <span class="cov2" title="3">if i+7 &gt; len(data) || data[i+1] != '\\' || data[i+2] != 'u' </span>{
+                                <span class="cov1" title="1">return false
+</span>                        }
+                        <span class="cov1" title="2">low, err := strconv.ParseUint(string(data[i+3:i+7]), 16, 16)
+                        if err != nil || low &lt; 0xdc00 || low &gt; 0xdfff </span>{
+                                <span class="cov1" title="1">return false
+</span>                        }
+                        <span class="cov1" title="1">i += 6</span>
+                }
+        }
+        <span class="cov6" title="138">return true</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package config
+
+import (
+        "errors"
+        "fmt"
+        "os"
+        "path/filepath"
+        "strings"
+)
+
+const (
+        fileSelector   = "IAS_CONFIG_FILE"
+        overridePrefix = "IAS_CFG__"
+)
+
+// Load reads and structurally validates configuration using the process environment.
+// Secret references are returned as opaque strings.
+func Load() (Config, error) {
+        <span class="cov1" title="1">return load(os.Environ())
+</span>}
+
+func load(env []string) (Config, error) {
+        <span class="cov6" title="108">path, err := selectedPath(env)
+        if err != nil </span>{
+                <span class="cov2" title="5">return Config{}, err
+</span>        }
+        <span class="cov6" title="103">data, err := os.ReadFile(path)
+        if err != nil </span>{
+                <span class="cov2" title="3">return Config{}, errors.New("cannot read configuration file selected by IAS_CONFIG_FILE")
+</span>        }
+
+        <span class="cov6" title="100">var config Config
+        properties := catalog(&amp;config)
+        if err := readFile(data, properties); err != nil </span>{
+                <span class="cov5" title="48">return Config{}, err
+</span>        }
+        <span class="cov5" title="52">if config.SchemaVersion.Value != "1" </span>{
+                <span class="cov2" title="4">return Config{}, errors.New("configuration file requires schema_version with value 1")
+</span>        }
+        <span class="cov5" title="48">for _, p := range properties </span>{
+                <span class="cov9" title="1488">if p.setDefault != nil </span>{
+                        <span class="cov8" title="624">p.setDefault()
+</span>                }
+        }
+        <span class="cov5" title="48">if err := applyOverrides(env, properties); err != nil </span>{
+                <span class="cov5" title="30">return Config{}, err
+</span>        }
+        <span class="cov4" title="18">return config, nil</span>
+}
+
+func selectedPath(env []string) (string, error) {
+        <span class="cov6" title="108">var path string
+        found := false
+        for _, entry := range env </span>{
+                <span class="cov7" title="244">name, value, _ := strings.Cut(entry, "=")
+                if name != fileSelector </span>{
+                        <span class="cov6" title="136">continue</span>
+                }
+                <span class="cov6" title="108">if found </span>{
+                        <span class="cov1" title="1">return "", errors.New("multiple IAS_CONFIG_FILE selectors")
+</span>                }
+                <span class="cov6" title="107">path, found = value, true</span>
+        }
+        <span class="cov6" title="107">if !filepath.IsAbs(path) </span>{
+                <span class="cov2" title="4">return "", errors.New("IAS_CONFIG_FILE requires an absolute path")
+</span>        }
+        <span class="cov6" title="103">return path, nil</span>
+}
+
+func overrideName(path string) string {
+        <span class="cov10" title="1739">return overridePrefix + strings.ToUpper(strings.ReplaceAll(path, ".", "__"))
+</span>}
+
+func applyOverrides(env []string, properties []property) error {
+        <span class="cov5" title="48">allowed := make(map[string]struct{})
+        for _, p := range properties </span>{
+                <span class="cov9" title="1488">if p.overridable </span>{
+                        <span class="cov9" title="960">allowed[overrideName(p.path)] = struct{}{}
+</span>                }
+        }
+        <span class="cov5" title="48">values := make(map[string]string)
+        for _, entry := range env </span>{
+                <span class="cov7" title="175">name, value, _ := strings.Cut(entry, "=")
+                if len(name) &lt; len(overridePrefix) || !strings.EqualFold(name[:len(overridePrefix)], overridePrefix) </span>{
+                        <span class="cov6" title="112">continue</span>
+                }
+                <span class="cov5" title="63">if _, ok := allowed[name]; !ok </span>{
+                        <span class="cov4" title="16">return errors.New("configuration override name is outside the allowlist")
+</span>                }
+                <span class="cov5" title="47">if _, exists := values[name]; exists </span>{
+                        <span class="cov1" title="1">return errors.New("duplicate configuration override")
+</span>                }
+                <span class="cov5" title="46">values[name] = value</span>
+        }
+        <span class="cov5" title="31">for _, p := range properties </span>{
+                <span class="cov9" title="779">value, present := values[overrideName(p.path)]
+                if !present </span>{
+                        <span class="cov8" title="734">continue</span>
+                }
+                <span class="cov5" title="45">decoder, err := strictDecoder([]byte(value))
+                if err == nil </span>{
+                        <span class="cov5" title="44">err = p.read(decoder, Override)
+                        if err == nil </span>{
+                                <span class="cov5" title="33">err = requireEnd(decoder)
+</span>                        }
+                }
+                <span class="cov5" title="45">if err != nil </span>{
+                        <span class="cov4" title="13">return fmt.Errorf("invalid override for %s: %w", p.path, err)
+</span>                }
+        }
+        <span class="cov4" title="18">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package config
+
+import "encoding/json"
+
+// Origin identifies where a configuration field obtained its value.
+type Origin string
+
+const (
+        None     Origin = "none"
+        Default  Origin = "default"
+        File     Origin = "file"
+        Override Origin = "override"
+)
+
+// Field carries a typed value and its origin. An omitted field has Origin None.
+type Field[T string | int64 | []string] struct {
+        Value  T
+        Origin Origin
+}
+
+// Config is the structurally parsed schema 1 configuration.
+type Config struct {
+        SchemaVersion Field[string]
+        Instance      struct {
+                Name                  Field[string]
+                ConfigurationRevision Field[string]
+        }
+        Database struct {
+                ConnectionRef  Field[string]
+                MaxConnections Field[int64]
+        }
+        HTTP struct {
+                ListenAddress      Field[string]
+                Transport          Field[string]
+                MaxHeaderBytes     Field[int64]
+                TLSCertificateFile Field[string]
+                TLSPrivateKeyRef   Field[string]
+        }
+        Tokens struct {
+                Issuer                 Field[string]
+                NormalAudience         Field[string]
+                AdministrativeAudience Field[string]
+                HumanTTLSeconds        Field[int64]
+                ServiceTTLSeconds      Field[int64]
+        }
+        Sessions struct {
+                Normal         SessionTimeouts
+                Administrative SessionTimeouts
+        }
+        Web struct {
+                AllowedOrigins Field[[]string]
+        }
+        Proxy struct {
+                TrustedCIDRs Field[[]string]
+                Header       Field[string]
+        }
+        Password struct {
+                Argon2MemoryKiB   Field[int64]
+                Argon2Iterations  Field[int64]
+                Argon2Parallelism Field[int64]
+                BlocklistFile     Field[string]
+                PepperRef         Field[string]
+        }
+        Secrets struct {
+                RateLimitHMACRef            Field[string]
+                IdempotencyHMACRef          Field[string]
+                IdempotencyPreviousHMACRefs Field[[]string]
+                ServiceCredentialHMACRef    Field[string]
+        }
+}
+
+// SessionTimeouts holds the statically configured timeouts for a session category.
+type SessionTimeouts struct {
+        IdleTimeoutSeconds     Field[int64]
+        AbsoluteTimeoutSeconds Field[int64]
+}
+
+type property struct {
+        path        string
+        overridable bool
+        read        func(*json.Decoder, Origin) error
+        setDefault  func()
+}
+
+func bind[T string | int64 | []string](path string, field *Field[T], overridable bool, fallback ...T) property {
+        <span class="cov10" title="3131">field.Origin = None
+        p := property{
+                path: path, overridable: overridable,
+                read: func(decoder *json.Decoder, origin Origin) error </span>{
+                        <span class="cov6" title="197">if err := readValue(decoder, &amp;field.Value); err != nil </span>{
+                                <span class="cov4" title="31">return err
+</span>                        }
+                        <span class="cov6" title="166">field.Origin = origin
+                        return nil</span>
+                },
+        }
+        <span class="cov10" title="3131">if len(fallback) != 0 </span>{
+                <span class="cov9" title="1313">p.setDefault = func() </span>{
+                        <span class="cov8" title="624">if field.Origin == None </span>{
+                                <span class="cov8" title="614">*field = Field[T]{Value: fallback[0], Origin: Default}
+</span>                        }
+                }
+        }
+        <span class="cov10" title="3131">return p</span>
+}
+
+// catalog follows the closed list in document 11 §3.7.1.
+func catalog(c *Config) []property {
+        <span class="cov6" title="101">return []property{
+                bind("schema_version", &amp;c.SchemaVersion, false),
+                bind("instance.name", &amp;c.Instance.Name, false),
+                bind("instance.configuration_revision", &amp;c.Instance.ConfigurationRevision, false),
+                bind("database.connection_ref", &amp;c.Database.ConnectionRef, true),
+                bind("database.max_connections", &amp;c.Database.MaxConnections, true),
+                bind("http.listen_address", &amp;c.HTTP.ListenAddress, true),
+                bind("http.transport", &amp;c.HTTP.Transport, false),
+                bind("http.max_header_bytes", &amp;c.HTTP.MaxHeaderBytes, true, 32768),
+                bind("http.tls_certificate_file", &amp;c.HTTP.TLSCertificateFile, true),
+                bind("http.tls_private_key_ref", &amp;c.HTTP.TLSPrivateKeyRef, true),
+                bind("tokens.issuer", &amp;c.Tokens.Issuer, false),
+                bind("tokens.normal_audience", &amp;c.Tokens.NormalAudience, false),
+                bind("tokens.administrative_audience", &amp;c.Tokens.AdministrativeAudience, false),
+                bind("tokens.human_ttl_seconds", &amp;c.Tokens.HumanTTLSeconds, true, 600),
+                bind("tokens.service_ttl_seconds", &amp;c.Tokens.ServiceTTLSeconds, true, 300),
+                bind("sessions.normal.idle_timeout_seconds", &amp;c.Sessions.Normal.IdleTimeoutSeconds, true, 2592000),
+                bind("sessions.normal.absolute_timeout_seconds", &amp;c.Sessions.Normal.AbsoluteTimeoutSeconds, true, 7776000),
+                bind("sessions.administrative.idle_timeout_seconds", &amp;c.Sessions.Administrative.IdleTimeoutSeconds, true, 43200),
+                bind("sessions.administrative.absolute_timeout_seconds", &amp;c.Sessions.Administrative.AbsoluteTimeoutSeconds, true, 604800),
+                bind("web.allowed_origins", &amp;c.Web.AllowedOrigins, true),
+                bind("proxy.trusted_cidrs", &amp;c.Proxy.TrustedCIDRs, true, []string{}),
+                bind("proxy.header", &amp;c.Proxy.Header, true, "none"),
+                bind("password.argon2_memory_kib", &amp;c.Password.Argon2MemoryKiB, false, 19456),
+                bind("password.argon2_iterations", &amp;c.Password.Argon2Iterations, false, 2),
+                bind("password.argon2_parallelism", &amp;c.Password.Argon2Parallelism, false, 1),
+                bind("password.blocklist_file", &amp;c.Password.BlocklistFile, true),
+                bind("password.pepper_ref", &amp;c.Password.PepperRef, false),
+                bind("secrets.rate_limit_hmac_ref", &amp;c.Secrets.RateLimitHMACRef, true),
+                bind("secrets.idempotency_hmac_ref", &amp;c.Secrets.IdempotencyHMACRef, true),
+                bind("secrets.idempotency_previous_hmac_refs", &amp;c.Secrets.IdempotencyPreviousHMACRefs, true, []string{}),
+                bind("secrets.service_credential_hmac_ref", &amp;c.Secrets.ServiceCredentialHMACRef, true),
+</span>        }
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

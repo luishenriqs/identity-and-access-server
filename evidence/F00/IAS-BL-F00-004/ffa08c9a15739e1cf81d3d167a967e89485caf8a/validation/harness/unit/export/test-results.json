@@ -1,0 +1,44 @@
+{"Action":"start","Package":"github.com/luishenriqs/identity-and-access-server/cmd/ias","Time":"2026-11-18T18:13:34.095312051-03:00"}
+{"Action":"output","Output":"\tgithub.com/luishenriqs/identity-and-access-server/cmd/ias\t\t","Package":"github.com/luishenriqs/identity-and-access-server/cmd/ias","Time":"2026-11-18T18:13:34.384341184-03:00"}
+{"Action":"pass","Elapsed":0.289,"Package":"github.com/luishenriqs/identity-and-access-server/cmd/ias","Time":"2026-11-18T18:13:34.384413731-03:00"}
+{"Action":"start","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Time":"2026-11-18T18:13:34.425510801-03:00"}
+{"Action":"run","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock","Time":"2026-11-18T18:13:34.440144386-03:00"}
+{"Action":"output","Output":"=== RUN   TestFakeClock\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock","Time":"2026-11-18T18:13:34.4402149-03:00"}
+{"Action":"run","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.44023695-03:00"}
+{"Action":"output","Output":"=== RUN   TestFakeClock/forward\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.440240286-03:00"}
+{"Action":"output","Output":"=== PAUSE TestFakeClock/forward\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.440297648-03:00"}
+{"Action":"pause","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.44030213-03:00"}
+{"Action":"run","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.440446333-03:00"}
+{"Action":"output","Output":"=== RUN   TestFakeClock/backward\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.440472244-03:00"}
+{"Action":"output","Output":"=== PAUSE TestFakeClock/backward\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.440489609-03:00"}
+{"Action":"pause","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.440492866-03:00"}
+{"Action":"run","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.440710017-03:00"}
+{"Action":"output","Output":"=== RUN   TestFakeClock/zero\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.440728367-03:00"}
+{"Action":"output","Output":"=== PAUSE TestFakeClock/zero\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.440886617-03:00"}
+{"Action":"pause","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.440913818-03:00"}
+{"Action":"cont","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.441029278-03:00"}
+{"Action":"output","Output":"=== CONT  TestFakeClock/backward\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.441048593-03:00"}
+{"Action":"cont","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.441223536-03:00"}
+{"Action":"output","Output":"=== CONT  TestFakeClock/zero\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.441228523-03:00"}
+{"Action":"cont","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.441371109-03:00"}
+{"Action":"output","Output":"=== CONT  TestFakeClock/forward\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.441387027-03:00"}
+{"Action":"output","Output":"--- PASS: TestFakeClock/backward (0.00s)\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.441466876-03:00"}
+{"Action":"pass","Elapsed":0,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/backward","Time":"2026-11-18T18:13:34.441598623-03:00"}
+{"Action":"output","Output":"--- PASS: TestFakeClock/zero (0.00s)\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.441639375-03:00"}
+{"Action":"pass","Elapsed":0,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/zero","Time":"2026-11-18T18:13:34.441767625-03:00"}
+{"Action":"output","Output":"--- PASS: TestFakeClock/forward (0.00s)\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.441781307-03:00"}
+{"Action":"pass","Elapsed":0,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock/forward","Time":"2026-11-18T18:13:34.441881194-03:00"}
+{"Action":"output","Output":"--- PASS: TestFakeClock (0.00s)\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock","Time":"2026-11-18T18:13:34.441889097-03:00"}
+{"Action":"pass","Elapsed":0,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClock","Time":"2026-11-18T18:13:34.441898983-03:00"}
+{"Action":"run","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClockConcurrent","Time":"2026-11-18T18:13:34.442003055-03:00"}
+{"Action":"output","Output":"=== RUN   TestFakeClockConcurrent\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClockConcurrent","Time":"2026-11-18T18:13:34.442022937-03:00"}
+{"Action":"output","Output":"--- PASS: TestFakeClockConcurrent (0.00s)\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClockConcurrent","Time":"2026-11-18T18:13:34.442613171-03:00"}
+{"Action":"pass","Elapsed":0,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestFakeClockConcurrent","Time":"2026-11-18T18:13:34.44268446-03:00"}
+{"Action":"run","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestRealClockUTC","Time":"2026-11-18T18:13:34.442771315-03:00"}
+{"Action":"output","Output":"=== RUN   TestRealClockUTC\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestRealClockUTC","Time":"2026-11-18T18:13:34.442789085-03:00"}
+{"Action":"output","Output":"--- PASS: TestRealClockUTC (0.00s)\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestRealClockUTC","Time":"2026-11-18T18:13:34.442819324-03:00"}
+{"Action":"pass","Elapsed":0,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Test":"TestRealClockUTC","Time":"2026-11-18T18:13:34.44287382-03:00"}
+{"Action":"output","Output":"PASS\n","OutputType":"frame","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Time":"2026-11-18T18:13:34.442934028-03:00"}
+{"Action":"output","Output":"coverage: 100.0% of statements\n","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Time":"2026-11-18T18:13:34.444835977-03:00"}
+{"Action":"output","Output":"ok  \tgithub.com/luishenriqs/identity-and-access-server/internal/clock\t1.021s\tcoverage: 100.0% of statements\n","Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Time":"2026-11-18T18:13:35.447458951-03:00"}
+{"Action":"pass","Elapsed":1.022,"Package":"github.com/luishenriqs/identity-and-access-server/internal/clock","Time":"2026-11-18T18:13:35.44754678-03:00"}

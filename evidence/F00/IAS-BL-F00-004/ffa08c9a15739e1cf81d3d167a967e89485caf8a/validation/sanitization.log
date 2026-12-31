@@ -1,0 +1,5 @@
+=== RUN   TestArchiveScan
+regular_files_scanned=53
+--- PASS: TestArchiveScan (0.09s)
+PASS
+ok  	_/tmp/ias-f00-004-audit.a3zctaDX	0.092s

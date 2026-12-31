@@ -1,0 +1,3 @@
+?   	github.com/luishenriqs/identity-and-access-server/cmd/ias	[no test files]
+ok  	github.com/luishenriqs/identity-and-access-server/internal/clock	1.010s
+ok  	github.com/luishenriqs/identity-and-access-server/internal/config	1.042s

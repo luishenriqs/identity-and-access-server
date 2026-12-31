@@ -1,0 +1,3 @@
+command=sh scripts/quality.sh exit=0 duration_seconds=16
+command=sh scripts/evidence.sh all /tmp/ias-f00-004-integration.ZoHWmkH5/post/all exit=0 duration_seconds=14
+command=env GOCACHE=/tmp/ias-f00-004-gocache sh scripts/evidence_test.sh exit=0 duration_seconds=18

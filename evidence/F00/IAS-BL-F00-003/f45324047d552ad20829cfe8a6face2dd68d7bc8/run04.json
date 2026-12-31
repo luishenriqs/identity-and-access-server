@@ -1,0 +1,10 @@
+{"Time":"2026-11-18T10:03:59.525059584-03:00","Action":"start","Package":"github.com/luishenriqs/identity-and-access-server"}
+{"Time":"2026-11-18T10:03:59.532650728-03:00","Action":"run","Package":"github.com/luishenriqs/identity-and-access-server","Test":"TestIntentionalFailure"}
+{"Time":"2026-11-18T10:03:59.532713485-03:00","Action":"output","Package":"github.com/luishenriqs/identity-and-access-server","Test":"TestIntentionalFailure","Output":"=== RUN   TestIntentionalFailure\n","OutputType":"frame"}
+{"Time":"2026-11-18T10:03:59.532729826-03:00","Action":"output","Package":"github.com/luishenriqs/identity-and-access-server","Test":"TestIntentionalFailure","Output":"    failure_test.go:3: intentional RUN-04 failure\n","OutputType":"error"}
+{"Time":"2026-11-18T10:03:59.532768506-03:00","Action":"output","Package":"github.com/luishenriqs/identity-and-access-server","Test":"TestIntentionalFailure","Output":"--- FAIL: TestIntentionalFailure (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-18T10:03:59.532800483-03:00","Action":"fail","Package":"github.com/luishenriqs/identity-and-access-server","Test":"TestIntentionalFailure","Elapsed":0}
+{"Time":"2026-11-18T10:03:59.53282547-03:00","Action":"output","Package":"github.com/luishenriqs/identity-and-access-server","Output":"FAIL\n","OutputType":"frame"}
+{"Time":"2026-11-18T10:03:59.533237837-03:00","Action":"output","Package":"github.com/luishenriqs/identity-and-access-server","Output":"coverage: [no statements]\n"}
+{"Time":"2026-11-18T10:03:59.53429041-03:00","Action":"output","Package":"github.com/luishenriqs/identity-and-access-server","Output":"FAIL\tgithub.com/luishenriqs/identity-and-access-server\t0.009s\n","OutputType":"frame"}
+{"Time":"2026-11-18T10:03:59.534306854-03:00","Action":"fail","Package":"github.com/luishenriqs/identity-and-access-server","Elapsed":0.009}

@@ -1,0 +1,15 @@
+PASS bad-root exit=2
+PASS bad-mod exit=2
+PASS wrong-mod exit=2
+PASS staticcheck-absent exit=2 PREFLIGHT: staticcheck -version falhou; exit_code_original=127; script_exit_code=2
+PASS fmt-divergence exit=3 FMT: divergência ou falha; exit_code_original=0; script_exit_code=3
+PASS fmt-tool-error exit=3 FMT: gofmt falhou; exit_code_original=17; script_exit_code=3
+PASS vet-error exit=4 VET: exit_code_original=23; script_exit_code=4
+PASS staticcheck-error exit=5 STATICCHECK: exit_code_original=19; script_exit_code=5
+PASS build-error exit=6 BUILD-1: exit_code_original=29; script_exit_code=6
+PASS hash-divergence exit=6 SHA256: divergência; script_exit_code=6
+PASS clean-success exit=0 QUALITY: PASS
+PASS tool-error-clean-success exit=4 VET: exit_code_original=23; script_exit_code=4
+PASS success-clean-error exit=7 CLEANUP: falha de validação ou remoção do temporário; caminho preservado para inspeção
+PASS tool-error-clean-error exit=4 CLEANUP: falha de validação ou remoção do temporário; caminho preservado para inspeção
+TEST-ROOT=/tmp/ias-f00-002-tests.sbhkJy

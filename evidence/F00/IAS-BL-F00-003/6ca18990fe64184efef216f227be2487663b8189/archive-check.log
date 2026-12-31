@@ -1,0 +1,14 @@
+README.md: OK
+integration.json: OK
+postgres-error.json: OK
+run04.json: OK
+unit.json: OK
+manifest-check.log: OK
+modules.log: OK
+quality.log: OK
+runner-negatives.log: OK
+build-deps.txt: OK
+postgres-digest.txt: OK
+result.txt: OK
+no-docker.stderr: OK
+candidate.sha256: OK

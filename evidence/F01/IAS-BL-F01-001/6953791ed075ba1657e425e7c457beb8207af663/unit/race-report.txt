@@ -1,0 +1,269 @@
+suite: unit
+command: env GOFLAGS=-count=1 go test -race -json -coverprofile=<private>/coverage.out ./...
+packages: github.com/luishenriqs/identity-and-access-server/cmd/ias github.com/luishenriqs/identity-and-access-server/internal/clock github.com/luishenriqs/identity-and-access-server/internal/config
+exit_code: 0
+result: passed
+race_detected: false
+--- go test output and build diagnostics ---
+=== RUN   TestN02JSONSyntax
+=== RUN   TestN02JSONSyntax/invalid-utf8
+=== RUN   TestFakeClock
+=== RUN   TestFakeClock/forward
+=== PAUSE TestFakeClock/forward
+=== RUN   TestFakeClock/backward
+=== PAUSE TestFakeClock/backward
+=== RUN   TestFakeClock/zero
+	github.com/luishenriqs/identity-and-access-server/cmd/ias		=== PAUSE TestFakeClock/zero
+=== CONT  TestFakeClock/forward
+--- PASS: TestN02JSONSyntax/invalid-utf8 (0.00s)
+=== RUN   TestN02JSONSyntax/array-root
+=== CONT  TestFakeClock/zero
+--- PASS: TestFakeClock/forward (0.00s)
+=== CONT  TestFakeClock/backward
+--- PASS: TestFakeClock/zero (0.00s)
+--- PASS: TestFakeClock/backward (0.00s)
+--- PASS: TestFakeClock (0.00s)
+=== RUN   TestFakeClockConcurrent
+--- PASS: TestN02JSONSyntax/array-root (0.00s)
+=== RUN   TestN02JSONSyntax/string-root
+--- PASS: TestFakeClockConcurrent (0.00s)
+=== RUN   TestRealClockUTC
+--- PASS: TestRealClockUTC (0.00s)
+PASS
+--- PASS: TestN02JSONSyntax/string-root (0.00s)
+=== RUN   TestN02JSONSyntax/comments
+--- PASS: TestN02JSONSyntax/comments (0.00s)
+=== RUN   TestN02JSONSyntax/truncated
+coverage: 100.0% of statements
+--- PASS: TestN02JSONSyntax/truncated (0.00s)
+=== RUN   TestN02JSONSyntax/truncated-escape
+--- PASS: TestN02JSONSyntax/truncated-escape (0.00s)
+=== RUN   TestN02JSONSyntax/truncated-unicode-escape
+--- PASS: TestN02JSONSyntax/truncated-unicode-escape (0.00s)
+=== RUN   TestN02JSONSyntax/trailing-comma
+--- PASS: TestN02JSONSyntax/trailing-comma (0.00s)
+=== RUN   TestN02JSONSyntax/trailing-data
+--- PASS: TestN02JSONSyntax/trailing-data (0.00s)
+=== RUN   TestN02JSONSyntax/trailing-invalid-data
+--- PASS: TestN02JSONSyntax/trailing-invalid-data (0.00s)
+=== RUN   TestN02JSONSyntax/unpaired-high-surrogate
+--- PASS: TestN02JSONSyntax/unpaired-high-surrogate (0.00s)
+=== RUN   TestN02JSONSyntax/unpaired-low-surrogate
+--- PASS: TestN02JSONSyntax/unpaired-low-surrogate (0.00s)
+=== RUN   TestN02JSONSyntax/invalid-pair
+--- PASS: TestN02JSONSyntax/invalid-pair (0.00s)
+--- PASS: TestN02JSONSyntax (0.01s)
+=== RUN   TestN03SchemaVersion
+=== RUN   TestN03SchemaVersion/omitted
+--- PASS: TestN03SchemaVersion/omitted (0.00s)
+=== RUN   TestN03SchemaVersion/other-version
+--- PASS: TestN03SchemaVersion/other-version (0.00s)
+=== RUN   TestN03SchemaVersion/number
+--- PASS: TestN03SchemaVersion/number (0.00s)
+=== RUN   TestN03SchemaVersion/null
+--- PASS: TestN03SchemaVersion/null (0.00s)
+=== RUN   TestN03SchemaVersion/space
+--- PASS: TestN03SchemaVersion/space (0.00s)
+--- PASS: TestN03SchemaVersion (0.00s)
+=== RUN   TestN04DuplicateKeys
+=== RUN   TestN04DuplicateKeys/root
+--- PASS: TestN04DuplicateKeys/root (0.00s)
+=== RUN   TestN04DuplicateKeys/group
+--- PASS: TestN04DuplicateKeys/group (0.00s)
+=== RUN   TestN04DuplicateKeys/leaf
+--- PASS: TestN04DuplicateKeys/leaf (0.00s)
+=== RUN   TestN04DuplicateKeys/escaped-leaf
+--- PASS: TestN04DuplicateKeys/escaped-leaf (0.00s)
+--- PASS: TestN04DuplicateKeys (0.00s)
+=== RUN   TestN05UnknownFields
+=== RUN   TestN05UnknownFields/root-field
+--- PASS: TestN05UnknownFields/root-field (0.00s)
+=== RUN   TestN05UnknownFields/nested-field
+--- PASS: TestN05UnknownFields/nested-field (0.00s)
+=== RUN   TestN05UnknownFields/unknown-group
+--- PASS: TestN05UnknownFields/unknown-group (0.00s)
+=== RUN   TestN05UnknownFields/literal-dot
+--- PASS: TestN05UnknownFields/literal-dot (0.00s)
+=== RUN   TestN05UnknownFields/nested-literal-dot
+--- PASS: TestN05UnknownFields/nested-literal-dot (0.00s)
+=== RUN   TestN05UnknownFields/case-variant
+--- PASS: TestN05UnknownFields/case-variant (0.00s)
+--- PASS: TestN05UnknownFields (0.00s)
+=== RUN   TestN06NullValues
+=== RUN   TestN06NullValues/root
+--- PASS: TestN06NullValues/root (0.00s)
+=== RUN   TestN06NullValues/optional
+--- PASS: TestN06NullValues/optional (0.00s)
+=== RUN   TestN06NullValues/with-default
+--- PASS: TestN06NullValues/with-default (0.00s)
+=== RUN   TestN06NullValues/group
+--- PASS: TestN06NullValues/group (0.00s)
+=== RUN   TestN06NullValues/array
+--- PASS: TestN06NullValues/array (0.00s)
+=== RUN   TestN06NullValues/element
+--- PASS: TestN06NullValues/element (0.00s)
+--- PASS: TestN06NullValues (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation
+=== RUN   TestN07TypeAndIntegerRepresentation/boolean
+--- PASS: TestN07TypeAndIntegerRepresentation/boolean (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/string-coercion
+--- PASS: TestN07TypeAndIntegerRepresentation/string-coercion (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/fraction
+--- PASS: TestN07TypeAndIntegerRepresentation/fraction (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/exponent
+--- PASS: TestN07TypeAndIntegerRepresentation/exponent (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/leading-zero
+--- PASS: TestN07TypeAndIntegerRepresentation/leading-zero (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/plus-sign
+--- PASS: TestN07TypeAndIntegerRepresentation/plus-sign (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/positive-overflow
+--- PASS: TestN07TypeAndIntegerRepresentation/positive-overflow (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/negative-overflow
+--- PASS: TestN07TypeAndIntegerRepresentation/negative-overflow (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/array-in-string
+--- PASS: TestN07TypeAndIntegerRepresentation/array-in-string (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/object-in-array
+--- PASS: TestN07TypeAndIntegerRepresentation/object-in-array (0.00s)
+=== RUN   TestN07TypeAndIntegerRepresentation/array-in-object
+--- PASS: TestN07TypeAndIntegerRepresentation/array-in-object (0.00s)
+--- PASS: TestN07TypeAndIntegerRepresentation (0.01s)
+=== RUN   TestN08OverrideCannotRepairFile
+--- PASS: TestN08OverrideCannotRepairFile (0.00s)
+=== RUN   TestLoadUsesProcessEnvironment
+--- PASS: TestLoadUsesProcessEnvironment (0.00s)
+=== RUN   TestP01SchemaAndDefaults
+--- PASS: TestP01SchemaAndDefaults (0.00s)
+=== RUN   TestP02FileValuesIncludingZeroValues
+--- PASS: TestP02FileValuesIncludingZeroValues (0.00s)
+=== RUN   TestP03AllOverrides
+--- PASS: TestP03AllOverrides (0.00s)
+=== RUN   TestP04OverrideReplacesWholeArrayAndSuppliesOmittedField
+--- PASS: TestP04OverrideReplacesWholeArrayAndSuppliesOmittedField (0.00s)
+=== RUN   TestP05OmissionsAndDeterministicProvenance
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#01
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#01
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#02
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#02
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#03
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#03
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#04
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#04
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#05
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#05
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#06
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#06
+=== RUN   TestP05OmissionsAndDeterministicProvenance/parallel#07
+=== PAUSE TestP05OmissionsAndDeterministicProvenance/parallel#07
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#02
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#05
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#01
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#02 (0.00s)
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#03
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#05 (0.00s)
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#07
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#01 (0.00s)
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel (0.00s)
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#06
+=== CONT  TestP05OmissionsAndDeterministicProvenance/parallel#04
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#07 (0.00s)
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#03 (0.00s)
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#04 (0.00s)
+--- PASS: TestP05OmissionsAndDeterministicProvenance/parallel#06 (0.00s)
+--- PASS: TestP05OmissionsAndDeterministicProvenance (0.00s)
+=== RUN   TestN01FileSelection
+=== RUN   TestN01FileSelection/missing
+--- PASS: TestN01FileSelection/missing (0.00s)
+=== RUN   TestN01FileSelection/empty
+--- PASS: TestN01FileSelection/empty (0.00s)
+=== RUN   TestN01FileSelection/relative
+--- PASS: TestN01FileSelection/relative (0.00s)
+=== RUN   TestN01FileSelection/unexpanded
+--- PASS: TestN01FileSelection/unexpanded (0.00s)
+=== RUN   TestN01FileSelection/unreadable
+--- PASS: TestN01FileSelection/unreadable (0.00s)
+=== RUN   TestN01FileSelection/directory
+--- PASS: TestN01FileSelection/directory (0.00s)
+=== RUN   TestN01FileSelection/multiple
+--- PASS: TestN01FileSelection/multiple (0.00s)
+--- PASS: TestN01FileSelection (0.00s)
+=== RUN   TestN09OverrideNames
+=== RUN   TestN09OverrideNames/IAS_CFG__SCHEMA_VERSION
+--- PASS: TestN09OverrideNames/IAS_CFG__SCHEMA_VERSION (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__INSTANCE__NAME
+--- PASS: TestN09OverrideNames/IAS_CFG__INSTANCE__NAME (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__INSTANCE__CONFIGURATION_REVISION
+--- PASS: TestN09OverrideNames/IAS_CFG__INSTANCE__CONFIGURATION_REVISION (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__HTTP__TRANSPORT
+--- PASS: TestN09OverrideNames/IAS_CFG__HTTP__TRANSPORT (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__TOKENS__ISSUER
+--- PASS: TestN09OverrideNames/IAS_CFG__TOKENS__ISSUER (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__TOKENS__NORMAL_AUDIENCE
+--- PASS: TestN09OverrideNames/IAS_CFG__TOKENS__NORMAL_AUDIENCE (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__TOKENS__ADMINISTRATIVE_AUDIENCE
+--- PASS: TestN09OverrideNames/IAS_CFG__TOKENS__ADMINISTRATIVE_AUDIENCE (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__PASSWORD__ARGON2_MEMORY_KIB
+--- PASS: TestN09OverrideNames/IAS_CFG__PASSWORD__ARGON2_MEMORY_KIB (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__PASSWORD__ARGON2_ITERATIONS
+--- PASS: TestN09OverrideNames/IAS_CFG__PASSWORD__ARGON2_ITERATIONS (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__PASSWORD__ARGON2_PARALLELISM
+--- PASS: TestN09OverrideNames/IAS_CFG__PASSWORD__ARGON2_PARALLELISM (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__PASSWORD__PEPPER_REF
+--- PASS: TestN09OverrideNames/IAS_CFG__PASSWORD__PEPPER_REF (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__TOKENS__HUMAN_TTL_SECOND
+--- PASS: TestN09OverrideNames/IAS_CFG__TOKENS__HUMAN_TTL_SECOND (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__TOKENS__Human_TTL_SECONDS
+--- PASS: TestN09OverrideNames/IAS_CFG__TOKENS__Human_TTL_SECONDS (0.00s)
+=== RUN   TestN09OverrideNames/ias_cfg__TOKENS__HUMAN_TTL_SECONDS
+--- PASS: TestN09OverrideNames/ias_cfg__TOKENS__HUMAN_TTL_SECONDS (0.00s)
+=== RUN   TestN09OverrideNames/IAS_CFG__TOKENS
+--- PASS: TestN09OverrideNames/IAS_CFG__TOKENS (0.00s)
+--- PASS: TestN09OverrideNames (0.00s)
+=== RUN   TestN10OverrideValues
+=== RUN   TestN10OverrideValues/bare-string
+--- PASS: TestN10OverrideValues/bare-string (0.00s)
+=== RUN   TestN10OverrideValues/empty
+--- PASS: TestN10OverrideValues/empty (0.00s)
+=== RUN   TestN10OverrideValues/null
+--- PASS: TestN10OverrideValues/null (0.00s)
+=== RUN   TestN10OverrideValues/fraction
+--- PASS: TestN10OverrideValues/fraction (0.00s)
+=== RUN   TestN10OverrideValues/exponent
+--- PASS: TestN10OverrideValues/exponent (0.00s)
+=== RUN   TestN10OverrideValues/overflow
+--- PASS: TestN10OverrideValues/overflow (0.00s)
+=== RUN   TestN10OverrideValues/wrong-array-type
+--- PASS: TestN10OverrideValues/wrong-array-type (0.00s)
+=== RUN   TestN10OverrideValues/wrong-array-element
+--- PASS: TestN10OverrideValues/wrong-array-element (0.00s)
+=== RUN   TestN10OverrideValues/null-array-element
+--- PASS: TestN10OverrideValues/null-array-element (0.00s)
+=== RUN   TestN10OverrideValues/concatenated
+--- PASS: TestN10OverrideValues/concatenated (0.00s)
+=== RUN   TestN10OverrideValues/invalid-utf8
+--- PASS: TestN10OverrideValues/invalid-utf8 (0.00s)
+--- PASS: TestN10OverrideValues (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput
+=== RUN   TestSEC01ErrorsDoNotContainInput/file-type
+--- PASS: TestSEC01ErrorsDoNotContainInput/file-type (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput/bad-key
+--- PASS: TestSEC01ErrorsDoNotContainInput/bad-key (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput/path
+--- PASS: TestSEC01ErrorsDoNotContainInput/path (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput/version
+--- PASS: TestSEC01ErrorsDoNotContainInput/version (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput/override-type
+--- PASS: TestSEC01ErrorsDoNotContainInput/override-type (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput/override-name
+--- PASS: TestSEC01ErrorsDoNotContainInput/override-name (0.00s)
+=== RUN   TestSEC01ErrorsDoNotContainInput/override-number
+--- PASS: TestSEC01ErrorsDoNotContainInput/override-number (0.00s)
+--- PASS: TestSEC01ErrorsDoNotContainInput (0.00s)
+PASS
+coverage: 98.2% of statements
+ok  	github.com/luishenriqs/identity-and-access-server/internal/clock	1.011s	coverage: 100.0% of statements
+ok  	github.com/luishenriqs/identity-and-access-server/internal/config	1.055s	coverage: 98.2% of statements
+
+--- stderr ---

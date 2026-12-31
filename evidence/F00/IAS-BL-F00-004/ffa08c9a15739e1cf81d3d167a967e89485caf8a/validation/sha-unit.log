@@ -1,0 +1,5 @@
+manifest.json: OK
+coverage.html: OK
+coverage.out: OK
+race-report.txt: OK
+test-results.json: OK

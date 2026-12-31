@@ -1,0 +1,13 @@
+manifest.json: OK
+coverage.html: OK
+coverage.out: OK
+race-report.txt: OK
+runs/integration/coverage.html: OK
+runs/integration/coverage.out: OK
+runs/integration/race-report.txt: OK
+runs/integration/test-results.json: OK
+runs/unit/coverage.html: OK
+runs/unit/coverage.out: OK
+runs/unit/race-report.txt: OK
+runs/unit/test-results.json: OK
+test-results.json: OK

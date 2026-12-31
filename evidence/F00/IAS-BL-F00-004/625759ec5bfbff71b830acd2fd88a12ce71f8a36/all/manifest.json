@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "task_id": "IAS-BL-F00-004",
+  "run_id": "2857478142",
+  "mode": "all",
+  "canonical_suite": "integration",
+  "commit_sha": "625759ec5bfbff71b830acd2fd88a12ce71f8a36",
+  "branch": "HEAD",
+  "dirty_worktree": false,
+  "worktree_fingerprint_before": "4f4bafb5db2be7b8c0041b5e40e1d14fca9c4f42a0a30a14447cdad1d6db1ff3",
+  "worktree_fingerprint_after": "4f4bafb5db2be7b8c0041b5e40e1d14fca9c4f42a0a30a14447cdad1d6db1ff3",
+  "started_at_utc": "2026-11-18T22:35:06.142185314Z",
+  "finished_at_utc": "2026-11-18T22:35:19.559608095Z",
+  "environment": {
+    "cgo_enabled": "1",
+    "docker_version": "29.1.3",
+    "go_version": "go1.27.3",
+    "goarch": "amd64",
+    "goos": "linux",
+    "gotoolchain": "local",
+    "postgres_image": "postgres:16-alpine sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e"
+  },
+  "commands": [
+    [
+      "go",
+      "list",
+      "-e",
+      "./..."
+    ],
+    [
+      "sh",
+      "scripts/test.sh",
+      "unit"
+    ],
+    [
+      "env",
+      "GOFLAGS=-count=1",
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-coverprofile=\u003cprivate\u003e/coverage.out",
+      "./..."
+    ],
+    [
+      "go",
+      "tool",
+      "cover",
+      "-html=\u003cprivate\u003e/coverage.out",
+      "-o",
+      "\u003cprivate\u003e/coverage.html"
+    ],
+    [
+      "go",
+      "list",
+      "-e",
+      "-tags=integration",
+      "./..."
+    ],
+    [
+      "sh",
+      "scripts/test.sh",
+      "integration"
+    ],
+    [
+      "env",
+      "GOFLAGS=-count=1",
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-coverprofile=\u003cprivate\u003e/coverage.out",
+      "-tags=integration",
+      "./..."
+    ],
+    [
+      "go",
+      "tool",
+      "cover",
+      "-html=\u003cprivate\u003e/coverage.out",
+      "-o",
+      "\u003cprivate\u003e/coverage.html"
+    ]
+  ],
+  "runs": [
+    {
+      "suite": "unit",
+      "command": [
+        "sh",
+        "scripts/test.sh",
+        "unit"
+      ],
+      "exit_code": 0,
+      "race_detected": false,
+      "status": "passed"
+    },
+    {
+      "suite": "integration",
+      "command": [
+        "sh",
+        "scripts/test.sh",
+        "integration"
+      ],
+      "exit_code": 0,
+      "race_detected": false,
+      "status": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coverage.html",
+      "producer": "integration",
+      "format": "html",
+      "size_bytes": 10359,
+      "sha256": "0e47fda029a485784c4595659c46fd45c5d374d3648d51695862992e600454ad",
+      "status": "passed"
+    },
+    {
+      "path": "coverage.out",
+      "producer": "integration",
+      "format": "go-coverprofile-atomic",
+      "size_bytes": 4072,
+      "sha256": "c2ff30159112b15bd613fbee13fdd70922603a55cea21010d1bda0de7d5525dc",
+      "status": "passed"
+    },
+    {
+      "path": "race-report.txt",
+      "producer": "integration",
+      "format": "text",
+      "size_bytes": 3306,
+      "sha256": "57fb9dac4192820ad5de6c49c898423b2d469871a3d1d4809711be16c746657f",
+      "status": "passed"
+    },
+    {
+      "path": "runs/integration/coverage.html",
+      "producer": "integration",
+      "format": "html",
+      "size_bytes": 10359,
+      "sha256": "0e47fda029a485784c4595659c46fd45c5d374d3648d51695862992e600454ad",
+      "status": "passed"
+    },
+    {
+      "path": "runs/integration/coverage.out",
+      "producer": "integration",
+      "format": "go-coverprofile-atomic",
+      "size_bytes": 4072,
+      "sha256": "c2ff30159112b15bd613fbee13fdd70922603a55cea21010d1bda0de7d5525dc",
+      "status": "passed"
+    },
+    {
+      "path": "runs/integration/race-report.txt",
+      "producer": "integration",
+      "format": "text",
+      "size_bytes": 3306,
+      "sha256": "57fb9dac4192820ad5de6c49c898423b2d469871a3d1d4809711be16c746657f",
+      "status": "passed"
+    },
+    {
+      "path": "runs/integration/test-results.json",
+      "producer": "integration",
+      "format": "go-test-jsonl",
+      "size_bytes": 27029,
+      "sha256": "5524b9e9507d53af92ed1add5b4d3972361d1f16345907bfc8456b9d59526f12",
+      "status": "passed"
+    },
+    {
+      "path": "runs/unit/coverage.html",
+      "producer": "unit",
+      "format": "html",
+      "size_bytes": 3829,
+      "sha256": "7f0130e473ec2348e1fa7f49d6ef5494e7dde7e7463e9636e53079fc12c9d23c",
+      "status": "passed"
+    },
+    {
+      "path": "runs/unit/coverage.out",
+      "producer": "unit",
+      "format": "go-coverprofile-atomic",
+      "size_bytes": 535,
+      "sha256": "9b8d93a211724db6afbf2a8daefc4caeeab773f0f03934b311d99f4f7eea4c8d",
+      "status": "passed"
+    },
+    {
+      "path": "runs/unit/race-report.txt",
+      "producer": "unit",
+      "format": "text",
+      "size_bytes": 1146,
+      "sha256": "5ec731cb09d256d17ec195445541c13ec86d8f86fa7c77854c5879542fd838d2",
+      "status": "passed"
+    },
+    {
+      "path": "runs/unit/test-results.json",
+      "producer": "unit",
+      "format": "go-test-jsonl",
+      "size_bytes": 8823,
+      "sha256": "0d00499378aca93e14c4ba9ca6f4adee1d5090c5284ff757bfb4387d9198769c",
+      "status": "passed"
+    },
+    {
+      "path": "test-results.json",
+      "producer": "integration",
+      "format": "go-test-jsonl",
+      "size_bytes": 27029,
+      "sha256": "5524b9e9507d53af92ed1add5b4d3972361d1f16345907bfc8456b9d59526f12",
+      "status": "passed"
+    }
+  ],
+  "optional_producers": {
+    "load": {
+      "producer_required": false,
+      "status": "not_applicable",
+      "reason": "F00 has no load test producer",
+      "target_phase": "F11"
+    },
+    "openapi": {
+      "producer_required": false,
+      "status": "not_applicable",
+      "reason": "F00 has no HTTP contract test producer",
+      "target_phase": "F11"
+    }
+  },
+  "checks": {
+    "git": "passed",
+    "integration_completeness": "passed",
+    "integration_coverage": "passed",
+    "integration_jsonl": "passed",
+    "integrity": "passed",
+    "publication": "passed",
+    "sanitization": "passed",
+    "unit_completeness": "passed",
+    "unit_coverage": "passed",
+    "unit_jsonl": "passed"
+  },
+  "overall_result": "passed"
+}

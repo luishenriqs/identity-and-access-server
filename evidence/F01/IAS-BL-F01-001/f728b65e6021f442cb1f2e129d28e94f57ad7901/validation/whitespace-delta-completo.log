@@ -1,0 +1,124 @@
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:3: trailing whitespace.
++**Versão:** 0.1.0-proposta  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:4: trailing whitespace.
++**Data:** 2026-11-19  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:5: trailing whitespace.
++**Classificação:** documento operacional persistente, candidato à revisão independente  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:6: trailing whitespace.
++**Destino proposto após revisão e aprovação:** `docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md` (pasta existente)  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:7: trailing whitespace.
++**Modo:** elaboração e preparação para revisão; **não autoriza implementação**  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:8: trailing whitespace.
++**Gate vigente:** F00 homologada; planejamento F01 autorizado; DEV-START F01-001 pendente  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:9: trailing whitespace.
++**Responsável pelo gate:** humano  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:113: trailing whitespace.
++**Realizado:** preflight Codex e análise preventiva Antigravity em 2026-11-19; confronto documental e elaboração deste plano.  
+docs/implementation/tasks/IAS-EX-F01-001-v0.1.0-proposta.md:114: trailing whitespace.
++**Não realizado:** implementação, execução de testes desta tarefa, revisão formal deste plano, criação de branch/PR, escrita no repositório, homologação de DEV-START.  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:3: trailing whitespace.
++**Versão:** 0.2.0-proposta  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:4: trailing whitespace.
++**Data:** 2026-11-19  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:5: trailing whitespace.
++**Classificação:** documento operacional persistente, versão saneada após revisão independente R1; candidata à regressão fechada R2  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:6: trailing whitespace.
++**Destino proposto após revisão e aprovação:** `docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md` (pasta existente)  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:7: trailing whitespace.
++**Modo:** elaboração e preparação para revisão; **não autoriza implementação**  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:8: trailing whitespace.
++**Gate vigente:** F00 homologada; planejamento F01 autorizado; DEV-START F01-001 pendente  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:9: trailing whitespace.
++**Responsável pelo gate:** humano  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:124: trailing whitespace.
++**Realizado:** preflight Codex, análise preventiva Antigravity, elaboração v0.1.0, revisão independente R1 com quatro achados não bloqueantes e saneamento pontual v0.2.0 em 2026-11-19.  
+docs/implementation/tasks/IAS-EX-F01-001-v0.2.0-proposta.md:125: trailing whitespace.
++**Não realizado:** implementação, execução de testes desta tarefa, revisão regressiva R2 da v0.2.0, criação de branch/PR, escrita no repositório, homologação ou DEV-START.  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:3: trailing whitespace.
++**Tarefa Normativa:** `IAS-BL-F01-001 — Parser e schema de configuração estática`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:4: trailing whitespace.
++**Plano Executivo Homologado de Referência:** `IAS-EX-F01-001-v0.2.0-proposta.md` (SHA-256: `b69be4d12b523c1e297f7f757d24812765f6bdfca887bfb816508f2e602848f6`)  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:5: trailing whitespace.
++**Repositório Principal:** `/home/developer/projects/identity-and-access-server`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:6: trailing whitespace.
++**Worktree da Implementação Inspecionada:** `/tmp/ias-f01-001-config-parser`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:7: trailing whitespace.
++**Branch da Implementação:** `feat/ias-bl-f01-001-config-parser`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:8: trailing whitespace.
++**Baseline Git (`HEAD` e `origin/main`):** `b352fa28ea775580ce280b47cb4816faa15e2b96`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:9: trailing whitespace.
++**Pacote Provisório de Evidências do Executor:** `/tmp/ias-f01-001-evidence-provisoria.lfLdXzMa/`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:10: trailing whitespace.
++**Revisor Técnico Independente:** Antigravity / Gemini  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:11: trailing whitespace.
++**Data da Revisão:** `2026-11-19`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md:12: trailing whitespace.
++**Modo de Operação:** Auditoria técnica adversarial da implementação com reexecução independente de testes e qualidade fora da worktree, preservando integralmente todos os arquivos da worktree e da checkout primária.  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:3: trailing whitespace.
++**Tarefa Normativa:** `IAS-BL-F01-001 — Parser e schema de configuração estática`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:4: trailing whitespace.
++**Plano Executivo Homologado de Referência:** `IAS-EX-F01-001-v0.2.0-proposta.md` (SHA-256: `b69be4d12b523c1e297f7f757d24812765f6bdfca887bfb816508f2e602848f6`)  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:5: trailing whitespace.
++**Parecer Independente R1 da Implementação (Base):** `IAS-F01-001-IMPLEMENTACAO-REVISAO-INDEPENDENTE-R1.md` (SHA-256: `00a96ea145f218833bfc74a01bcc79822831e75cefc1fcc26781b5b55e6ae165`)  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:6: trailing whitespace.
++**Repositório Principal:** `/home/developer/projects/identity-and-access-server`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:7: trailing whitespace.
++**Worktree da Implementação Inspecionada:** `/tmp/ias-f01-001-config-parser`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:8: trailing whitespace.
++**Branch da Implementação:** `feat/ias-bl-f01-001-config-parser`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:9: trailing whitespace.
++**Baseline Git (`HEAD` e `origin/main`):** `b352fa28ea775580ce280b47cb4816faa15e2b96`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:10: trailing whitespace.
++**Pacote de Evidências Anterior (R1):** `/tmp/ias-f01-001-evidence-provisoria.lfLdXzMa/`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:11: trailing whitespace.
++**Pacote de Evidências do Saneamento (R2):** `/tmp/ias-f01-001-saneamento-r1-provisorio.eaCvzuio/`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:12: trailing whitespace.
++**Revisor Técnico Independente:** Antigravity / Gemini  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:13: trailing whitespace.
++**Data da Revisão:** `2026-11-19`  
+docs/implementation/tasks/IAS-F01-001-IMPLEMENTACAO-REVISAO-REGRESSIVA-R2.md:14: trailing whitespace.
++**Modo de Operação:** Regressão fechada, estritamente somente leitura sobre o repositório, a worktree da tarefa e os pacotes de evidências (com reexecução independente usando caches temporários externos removidos ao final).  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:3: trailing whitespace.
++**Tarefa Normativa:** `IAS-BL-F01-001 — Parser e schema de configuração estática`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:4: trailing whitespace.
++**Plano Executivo Revisado:** `IAS-EX-F01-001-v0.1.0-proposta.md` (`v0.1.0-proposta`, data `2026-11-19`)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:5: trailing whitespace.
++**Caminho Exato Inspecionado:** `/mnt/c/Users/developer/Downloads/IAS-EX-F01-001-v0.1.0-proposta.md` (`14.842` bytes, `115` linhas)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:6: trailing whitespace.
++**SHA-256 do Plano Revisado:** `a18eecde29351ef24d5266076e35c9891b1020a388f91f5c732aed7776938bc4`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:7: trailing whitespace.
++**Ordem / Prompt de Revisão Inspecionado:** `/mnt/c/Users/developer/Downloads/IAS-F01-001-PROMPT-REVISAO-INDEPENDENTE-R1.md` (`4.953` bytes, `38` linhas)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:8: trailing whitespace.
++**SHA-256 do Prompt de Revisão:** `42ed9bcc29d6314a6591ae8e8e017922bae31289095eb828c0e89d4e4ab82b18`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:9: trailing whitespace.
++**Revisor Técnico Independente:** Antigravity / Gemini  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:10: trailing whitespace.
++**Data da Revisão:** `2026-11-19`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md:11: trailing whitespace.
++**Modo de Operação:** Somente leitura no repositório e na documentação normativa (nenhum código implementado, nenhum documento original alterado, nenhuma operação Git ou migration executada).  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:3: trailing whitespace.
++**Tarefa Normativa:** `IAS-BL-F01-001 — Parser e schema de configuração estática`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:4: trailing whitespace.
++**Plano Executivo Revisado (Saneado):** `IAS-EX-F01-001-v0.2.0-proposta.md` (`v0.2.0-proposta`, data `2026-11-19`)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:5: trailing whitespace.
++**Caminho Exato Inspecionado (v0.2.0):** `/mnt/c/Users/developer/Downloads/IAS-EX-F01-001-v0.2.0-proposta.md` (`18.136` bytes, `126` linhas)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:6: trailing whitespace.
++**SHA-256 do Plano v0.2.0:** `b69be4d12b523c1e297f7f757d24812765f6bdfca887bfb816508f2e602848f6`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:7: trailing whitespace.
++**Plano Executivo Anterior (v0.1.0):** `/mnt/c/Users/developer/Downloads/IAS-EX-F01-001-v0.1.0-proposta.md` (`14.842` bytes, `115` linhas)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:8: trailing whitespace.
++**SHA-256 do Plano v0.1.0:** `a18eecde29351ef24d5266076e35c9891b1020a388f91f5c732aed7776938bc4`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:9: trailing whitespace.
++**Parecer Independente R1 Base:** `/mnt/c/Users/developer/Downloads/IAS-F01-001-REVISAO-INDEPENDENTE-R1.md` (`34.202` bytes)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:10: trailing whitespace.
++**SHA-256 do Parecer R1:** `2ec027541093bb5df6831b6953ff3aa3bf0dcb8665508af8117cebfdc29102ac`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:11: trailing whitespace.
++**Ordem / Prompt de Revisão R2 Inspecionado:** `/mnt/c/Users/developer/Downloads/IAS-F01-001-PROMPT-REVISAO-REGRESSIVA-R2.md` (`4.229` bytes, `44` linhas)  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:12: trailing whitespace.
++**SHA-256 do Prompt R2:** `f7938843e671bdaf4ff1b05f5a1c12206dce48c1fed36e6e6407ac1fc7afd1c7`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:13: trailing whitespace.
++**Revisor Técnico Independente:** Antigravity / Gemini  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:14: trailing whitespace.
++**Data da Revisão:** `2026-11-19`  
+docs/implementation/tasks/IAS-F01-001-REVISAO-REGRESSIVA-R2.md:15: trailing whitespace.
++**Modo de Operação:** Regressão documental fechada, estritamente somente leitura sobre o repositório, fontes normativas e insumos em `/mnt/c/Users/developer/Downloads/`.  

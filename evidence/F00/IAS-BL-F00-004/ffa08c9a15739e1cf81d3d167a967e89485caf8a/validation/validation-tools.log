@@ -1,0 +1,5 @@
+quality: sh scripts/quality.sh, exit=0 (output in quality.log)
+contraprovas: GOCACHE=/tmp/ias-f00-004-gocache sh scripts/evidence_test.sh, exit=0 (evd-negatives.log)
+harness: GOFLAGS=-count=1 para as seis execuções reais, incluindo baseline em clone descartável
+regression: análise externa dos ciclos JSONL sanitizados e comparação byte a byte dos perfis (harness-regression.log)
+proveniência: a esteira e o harness mantiveram os mesmos hashes entre as rodadas reais e a entrega; o script de contraprovas teve limpeza de espaço final e ganhou a contraprova de all, depois foi revalidado.

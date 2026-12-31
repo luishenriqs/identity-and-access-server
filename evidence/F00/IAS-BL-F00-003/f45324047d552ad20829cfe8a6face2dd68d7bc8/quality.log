@@ -1,0 +1,33 @@
+PREFLIGHT: iniciando
+PREFLIGHT: go version go1.27.3 linux/amd64
+PREFLIGHT: go env GOOS GOARCH CGO_ENABLED GOTOOLCHAIN GOFLAGS
+linux
+amd64
+1
+local
+-count=1
+PREFLIGHT: go.mod sha256=0ee2e5f7363a510f436b53dc48da819ada7bf134f8e5ec5bceec59a011f4a078
+PREFLIGHT: instalando Staticcheck pinado em ambiente temporário
+go: downloading honnef.co/go/tools v0.8.2
+go: downloading golang.org/x/tools v0.51.0
+go: downloading golang.org/x/exp/typeparams v0.0.0-20231108232855-2478ac86f678
+go: downloading github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c
+go: downloading golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa
+go: downloading golang.org/x/mod v0.41.0
+go: downloading golang.org/x/sync v0.23.0
+PREFLIGHT: staticcheck 2026.2.2 (0.8.2)
+PREFLIGHT: PASS
+FMT: gofmt -s -l .
+FMT: PASS
+VET: go vet ./...
+VET: PASS
+STATICCHECK: staticcheck ./...
+STATICCHECK: PASS
+BUILD: GOOS=linux GOARCH=amd64 CGO_ENABLED=1 GOFLAGS=<empty> GOTOOLCHAIN=local
+BUILD-1: go build -trimpath -buildvcs=false
+BUILD-2: go build -trimpath -buildvcs=false
+SHA256: comparando artefatos
+SHA256: BUILD-1=ed0ea3816e375a74868dc4dadbfa76db68034ec330440da50296039a9081f992
+SHA256: BUILD-2=ed0ea3816e375a74868dc4dadbfa76db68034ec330440da50296039a9081f992
+SHA256: PASS
+QUALITY: PASS

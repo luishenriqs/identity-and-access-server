@@ -1,0 +1,16 @@
+usage: sh scripts/evidence.sh unit|integration|all [output_directory]
+command=sh scripts/evidence.sh  scenario=missing exit=2
+usage: sh scripts/evidence.sh unit|integration|all [output_directory]
+command=sh scripts/evidence.sh invalid scenario=unsupported exit=2
+usage: sh scripts/evidence.sh unit|integration|all [output_directory]
+command=sh scripts/evidence.sh unit /tmp/unused unexpected scenario=extra exit=2
+empty output directory
+command=sh scripts/evidence.sh unit  scenario=empty exit=2
+evidence: destination must be canonical, outside the working tree and under a safe parent (exit_code=2)
+command=sh scripts/evidence.sh unit ./evidence scenario=in_tree exit=2
+command=GOCACHE=/tmp/ias-f00-004-gocache sh scripts/evidence.sh unit exit=0 path=/tmp/ias-evidence-805863383
+manifest.json: OK
+coverage.html: OK
+coverage.out: OK
+race-report.txt: OK
+test-results.json: OK

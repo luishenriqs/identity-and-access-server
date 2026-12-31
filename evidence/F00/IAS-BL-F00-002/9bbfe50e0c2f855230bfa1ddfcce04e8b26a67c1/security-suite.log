@@ -1,0 +1,3 @@
+PASS sec-01-02-03 readonly directory removed; external file/dir links unchanged; cleanup root absent
+PASS sec-04 marker absent: no find/chmod traversal; script preserved root and returned 7
+SECURITY-TEST-ROOT=/tmp/ias-f00-002-sec.5UoRd7

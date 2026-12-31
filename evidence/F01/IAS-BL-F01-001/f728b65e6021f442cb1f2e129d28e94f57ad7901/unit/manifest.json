@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "task_id": "IAS-BL-F00-004",
+  "run_id": "2275220692",
+  "mode": "unit",
+  "canonical_suite": "unit",
+  "commit_sha": "f728b65e6021f442cb1f2e129d28e94f57ad7901",
+  "branch": "feat/ias-bl-f01-001-config-parser",
+  "dirty_worktree": false,
+  "worktree_fingerprint_before": "ba1ba037b087c7ac4824268ab39c3b5bf74e0da4405c974a3cbb2b0bceab3d34",
+  "worktree_fingerprint_after": "ba1ba037b087c7ac4824268ab39c3b5bf74e0da4405c974a3cbb2b0bceab3d34",
+  "started_at_utc": "2026-11-19T14:02:01.223292783Z",
+  "finished_at_utc": "2026-11-19T14:02:02.987924151Z",
+  "environment": {
+    "cgo_enabled": "1",
+    "go_version": "go1.27.3",
+    "goarch": "amd64",
+    "goos": "linux",
+    "gotoolchain": "local"
+  },
+  "commands": [
+    [
+      "go",
+      "list",
+      "-e",
+      "./..."
+    ],
+    [
+      "sh",
+      "scripts/test.sh",
+      "unit"
+    ],
+    [
+      "env",
+      "GOFLAGS=-count=1",
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-coverprofile=\u003cprivate\u003e/coverage.out",
+      "./..."
+    ],
+    [
+      "go",
+      "tool",
+      "cover",
+      "-html=\u003cprivate\u003e/coverage.out",
+      "-o",
+      "\u003cprivate\u003e/coverage.html"
+    ]
+  ],
+  "runs": [
+    {
+      "suite": "unit",
+      "command": [
+        "sh",
+        "scripts/test.sh",
+        "unit"
+      ],
+      "exit_code": 0,
+      "race_detected": false,
+      "status": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coverage.html",
+      "producer": "unit",
+      "format": "html",
+      "size_bytes": 26116,
+      "sha256": "5b9108f5e498accc2b2b1c38802adfb52119da67059a8bc2aeb0ac284be1e119",
+      "status": "passed"
+    },
+    {
+      "path": "coverage.out",
+      "producer": "unit",
+      "format": "go-coverprofile-atomic",
+      "size_bytes": 12333,
+      "sha256": "ea91a389b2539a911f73f860dbe57083c5a6f83479b6de7e7f5a82a09f94b80d",
+      "status": "passed"
+    },
+    {
+      "path": "race-report.txt",
+      "producer": "unit",
+      "format": "text",
+      "size_bytes": 13875,
+      "sha256": "feee05375d57988c3a9bfe8844312bb9d75818bf53f3f2332f47710cfd9bfc33",
+      "status": "passed"
+    },
+    {
+      "path": "test-results.json",
+      "producer": "unit",
+      "format": "go-test-jsonl",
+      "size_bytes": 121316,
+      "sha256": "3d9c1129bedbd8b7aa8a485f6bbdd484bedbd07cb78542e727fa336697215058",
+      "status": "passed"
+    }
+  ],
+  "optional_producers": {
+    "load": {
+      "producer_required": false,
+      "status": "not_applicable",
+      "reason": "F00 has no load test producer",
+      "target_phase": "F11"
+    },
+    "openapi": {
+      "producer_required": false,
+      "status": "not_applicable",
+      "reason": "F00 has no HTTP contract test producer",
+      "target_phase": "F11"
+    }
+  },
+  "checks": {
+    "git": "passed",
+    "integrity": "passed",
+    "publication": "passed",
+    "sanitization": "passed",
+    "unit_completeness": "passed",
+    "unit_coverage": "passed",
+    "unit_jsonl": "passed"
+  },
+  "overall_result": "passed"
+}

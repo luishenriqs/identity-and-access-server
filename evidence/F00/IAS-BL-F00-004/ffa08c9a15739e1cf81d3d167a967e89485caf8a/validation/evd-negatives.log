@@ -1,0 +1,47 @@
+command=sh scripts/evidence.sh unit <fixture-destination> exit=3 case=intentional_failure
+PASS EVD-04 run failed, original exit=1 preserved, evidence exit=3
+command=sh scripts/evidence.sh unit <fixture-destination> exit=3 case=actual_race
+PASS EVD-03 real Go race detector, failed manifest and detector output
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=bad_json
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=partial_line
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=open_package
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=closed_prefix
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=false_pass
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=false_failure
+command=sh scripts/evidence.sh unit <fixture-destination> exit=3 case=build_fail
+PASS EVD-05 malformed, line truncation, event-boundary truncation, inconsistent exits and build failure
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=no_profile
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=bad_profile
+PASS EVD-06 missing and corrupt coverage blocked
+command=sh scripts/evidence.sh unit <fixture-destination> exit=0 case=optional
+PASS EVD-07 both slots justified and absent
+command=sh scripts/evidence.sh all <fixture-destination> exit=3 case=all_unit_failed
+PASS all retains both suites and rejects an independent unit failure
+=== RUN   TestRequiredProducer
+--- PASS: TestRequiredProducer (0.00s)
+=== RUN   TestIndependentScan
+--- PASS: TestIndependentScan (0.00s)
+=== RUN   TestChangedChecksum
+--- PASS: TestChangedChecksum (0.00s)
+PASS
+ok  	_/tmp/ias-evidence-tests.0NbLYueqKp/go	0.005s
+PASS EVD-08 future required producer status and blocking precedence
+PASS EVD-11 altered artifact rejected by staging verification
+command=sh scripts/evidence.sh unit <fixture-destination> exit=0 case=secrets
+command=sh scripts/evidence.sh unit <fixture-destination> exit=3 case=stderr_race
+PASS EVD-09 JSONL and stderr sanitized, encoded residues in all formats rejected
+command=sh scripts/evidence.sh unit <fixture-destination> exit=2 case=collision
+command=sh scripts/evidence.sh unit <fixture-destination> exit=2 case=symlink
+command=sh scripts/evidence.sh unit <fixture-destination> exit=2 case=symlink_parent
+command=sh scripts/evidence.sh unit <fixture-destination> exit=0 case=empty
+PASS EVD-10 nonempty and symlink targets rejected, owned empty directory supported
+command=sh scripts/evidence.sh unit <fixture-destination> exit=5 case=permission
+command=sh scripts/evidence.sh unit <fixture-destination> exit=5 case=disk
+command=sh scripts/evidence.sh unit <fixture-destination> exit=5 case=tamper
+command=sh scripts/evidence.sh unit <fixture-destination> exit=5 case=concurrent_collision
+command=sh scripts/evidence.sh unit <fixture-destination> exit=5 case=cleanup
+PASS EVD-12 filesystem errors, competing writer, TERM and cleanup checked
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=mutate
+command=sh scripts/evidence.sh unit <fixture-destination> exit=4 case=move_head
+PASS EVD-13 dirty baseline disclosed, untracked mutation and moved HEAD rejected
+PASS EVD-14 both modes preserve argv/stdout/stderr, coverage opt-in and failure precedence

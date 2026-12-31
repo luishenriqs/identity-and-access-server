@@ -1,0 +1,12 @@
+run04 exit 1
+wrong-root exit 2
+bad-tmp exit 2
+missing-go exit 2
+bad-argument exit 2
+no-argument exit 2
+wrong-module exit 2
+SIGHUP exit 129
+SIGINT exit 130
+SIGTERM exit 143
+cleanup-0 exit 2
+cleanup-17 exit 17

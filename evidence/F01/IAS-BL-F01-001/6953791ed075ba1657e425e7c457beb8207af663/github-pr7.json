@@ -1,0 +1,16 @@
+{
+  "pull_request": 7,
+  "base_before_merge": "b352fa28ea775580ce280b47cb4816faa15e2b96",
+  "head_before_merge": "027ec1fe08eb94f20ff62a10d5a4060747bd5c3a",
+  "mergeable_state": "clean",
+  "compared_path_and_blob_pairs": 30,
+  "main_protected": false,
+  "required_checks": 0,
+  "check_runs": 0,
+  "commit_statuses": 0,
+  "workflow_runs": 0,
+  "merge_method": "merge",
+  "merged_at_utc": "2026-11-19T14:05:01Z",
+  "merge_commit": "6953791ed075ba1657e425e7c457beb8207af663",
+  "merge_tree": "2629200b904a84ba417239dee07785f1f0a25a42"
+}

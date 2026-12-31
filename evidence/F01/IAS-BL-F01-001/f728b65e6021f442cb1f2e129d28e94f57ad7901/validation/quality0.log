@@ -1,0 +1,12 @@
+PREFLIGHT: iniciando
+PREFLIGHT: go version go1.27.3 linux/amd64
+PREFLIGHT: go env GOOS GOARCH CGO_ENABLED GOTOOLCHAIN GOFLAGS
+linux
+amd64
+1
+local
+
+PREFLIGHT: go.mod sha256=0ee2e5f7363a510f436b53dc48da819ada7bf134f8e5ec5bceec59a011f4a078
+PREFLIGHT: instalando Staticcheck pinado em ambiente temporário
+go: honnef.co/go/tools/cmd/staticcheck@v0.8.2: honnef.co/go/tools/cmd/staticcheck@v0.8.2: Get "https://proxy.golang.org/honnef.co/go/tools/cmd/staticcheck/@v/v0.8.2.info": dial tcp: lookup proxy.golang.org on 10.255.255.254:53: dial udp 10.255.255.254:53: socket: operation not permitted
+PREFLIGHT: instalação Staticcheck falhou; exit_code_original=1; script_exit_code=2

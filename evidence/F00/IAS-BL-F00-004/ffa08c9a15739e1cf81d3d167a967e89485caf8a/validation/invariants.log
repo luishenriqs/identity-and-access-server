@@ -1,0 +1,15 @@
+command=sh -n scripts/evidence.sh exit=0
+command=sh -n scripts/test.sh exit=0
+command=sh -n scripts/evidence_test.sh exit=0
+command=git diff --check exit=0
+command=git check-ignore --no-index -q evidence/F00/IAS-BL-F00-004/example/coverage.out exit=1 (versionable)
+command=git check-ignore --no-index -q evidence/F00/IAS-BL-F00-004/example/runs/unit/coverage.html exit=1 (versionable)
+command=git check-ignore --no-index -q coverage.out exit=0 (ignored)
+command=git check-ignore --no-index -q coverage.html exit=0 (ignored)
+command=git check-ignore --no-index -q evidence/F00/IAS-BL-F00-003/example/coverage.out exit=0 (ignored)
+command=git check-ignore --no-index -q evidence/F00/IAS-BL-F00-004/example/coverage.tmp exit=0 (ignored)
+command=cmp /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/coverage.out /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/runs/integration/coverage.out exit=0
+command=cmp /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/coverage.html /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/runs/integration/coverage.html exit=0
+command=cmp /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/test-results.json /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/runs/integration/test-results.json exit=0
+command=cmp /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/race-report.txt /tmp/ias-f00-004-validation.0OAXSu2Wl1/all/runs/integration/race-report.txt exit=0
+command=git diff --quiet HEAD -- scripts/quality.sh go.mod go.sum .github exit=0
